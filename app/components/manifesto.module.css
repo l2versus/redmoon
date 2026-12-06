@@ -1,0 +1,137 @@
+.root {
+  position: relative;
+  background: #09090a;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  min-block-size: calc(100svh - var(--header-height));
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  border-top: 1px solid #55262d;
+  overflow: clip;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #09090a 2%, #09090aeb 25%, #09090a50 62%, transparent 86%),
+    linear-gradient(0deg, #09090a 2%, transparent 31%, transparent 76%, #09090a80);
+}
+
+.camera {
+  position: absolute;
+  inset: -9% -4% -7% 7%;
+  transform-origin: 68% 43%;
+}
+
+.poster,
+.camera canvas {
+  object-fit: cover;
+  object-position: 52% 43%;
+}
+
+.poster {
+  transform: scaleX(-1);
+}
+
+.camera canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  filter: brightness(1.35) saturate(0.91);
+  transition: opacity 0.24s ease;
+}
+
+.camera canvas[data-frame] {
+  opacity: 1;
+}
+
+.content {
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.15rem, 2.45vw, 2.2rem);
+}
+
+.title {
+  max-inline-size: 15ch;
+  font-size: clamp(3.2rem, 7.3vw, 8.25rem);
+  line-height: 0.88;
+}
+
+.line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.07em 0.12em;
+  margin-block: -0.07em -0.12em;
+}
+
+.line > span,
+.line > em {
+  display: block;
+  transform-origin: left center;
+}
+
+.line > em {
+  color: #fff0e8;
+}
+
+.content p:last-of-type {
+  max-inline-size: 32rem;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 2px;
+  background: #ffffff18;
+}
+
+.progress > span {
+  display: block;
+  block-size: 100%;
+  background: #fa725e;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 760px) {
+  .title {
+    max-inline-size: 13ch;
+    font-size: clamp(3.1rem, 11.6vw, 5rem);
+  }
+
+  .backdrop::after {
+    background:
+      linear-gradient(90deg, #09090adb 6%, #09090a24 88%),
+      linear-gradient(0deg, #09090a 2%, #09090a40 43%, transparent 79%, #09090a44);
+  }
+
+  .camera {
+    inset: -3% -20% 4% -3%;
+    transform-origin: 54% 38%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 609px) {
+  .stage {
+    min-block-size: auto;
+  }
+
+  .progress {
+    display: none;
+  }
+}
